@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raksha Mohan | Healthcare AI Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #08110f;
+    --bg-panel: #0d1a17;
+    --bg-panel-2: #0f221d;
+    --line: #1c332c;
+    --line-soft: #16261f;
+    --ink: #eaf3ef;
+    --ink-dim: #93a8a0;
+    --ink-faint: #5d726a;
+    --signal: #35e0a1;
+    --signal-dim: #1e6b52;
+    --alert: #ffb238;
+    --alert-dim: #7a5820;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--signal-dim);color:var(--ink);}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  a{color:inherit;}
+
+  /* ---------- background grid texture ---------- */
+  .grid-bg{
+    position:fixed;inset:0;z-index:-1;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 56px 56px;
+    opacity:0.35;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(8,17,15,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family:var(--font-mono);
+    font-size:13px;letter-spacing:0.08em;
+    display:flex;align-items:center;gap:9px;
+    color:var(--ink);
+  }
+  .brand .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--signal);
+    box-shadow:0 0 0 3px var(--signal-dim);
+    animation: pulse-dot 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-dot{
+    0%,100%{opacity:1;} 50%{opacity:0.35;}
+  }
+  .navlinks{display:flex;gap:28px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.03em;color:var(--ink-dim);}
+  .navlinks a{text-decoration:none;transition:color .15s;}
+  .navlinks a:hover{color:var(--signal);}
+  @media (max-width:640px){.navlinks{display:none;}}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:96px 0 64px;position:relative;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;letter-spacing:0.12em;
+    color:var(--signal);
+    text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:'';display:block;width:26px;height:1px;background:var(--signal);}
+  h1.name{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(42px,7vw,74px);
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    margin-bottom:20px;
+  }
+  h1.name span{color:var(--signal);}
+  .lede{
+    font-size:18px;
+    color:var(--ink-dim);
+    max-width:640px;
+    margin-bottom:40px;
+  }
+  .lede b{color:var(--ink);font-weight:600;}
+
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px;}
+  .btn{
+    font-family:var(--font-mono);
+    font-size:13px;letter-spacing:0.02em;
+    padding:12px 20px;
+    border-radius:3px;
+    text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:all .15s;
+    border:1px solid var(--line);
+  }
+  .btn-primary{background:var(--signal);color:#05130f;border-color:var(--signal);font-weight:600;}
+  .btn-primary:hover{background:#4cf0b3;}
+  .btn-ghost{color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--signal-dim);color:var(--signal);}
+
+  /* ---------- vitals monitor strip ---------- */
+  .monitor{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .monitor-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 20px;
+    border-bottom:1px solid var(--line);
+    font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);
+    letter-spacing:0.08em;text-transform:uppercase;
+  }
+  .monitor-head .live{color:var(--signal);display:flex;align-items:center;gap:6px;}
+  .monitor-head .live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--signal);animation:pulse-dot 2.4s ease-in-out infinite;}
+  .wave-box{padding:0 8px;}
+  .wave-box svg{display:block;width:100%;height:90px;}
+  .wave-line{
+    fill:none;stroke:var(--signal);stroke-width:1.6;
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: draw 3.2s ease-out forwards, glow 2.6s ease-in-out 3.2s infinite;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes glow{0%,100%{opacity:1;}50%{opacity:0.55;}}
+  .vitals-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);
+    border-top:1px solid var(--line);
+  }
+  .vital{
+    padding:18px 16px;
+    border-right:1px solid var(--line);
+  }
+  .vital:last-child{border-right:none;}
+  .vital .num{font-family:var(--font-mono);font-size:26px;font-weight:600;color:var(--ink);}
+  .vital .num small{font-size:14px;color:var(--ink-faint);font-weight:400;}
+  .vital .lbl{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-faint);letter-spacing:0.06em;text-transform:uppercase;margin-top:6px;}
+  @media (max-width:760px){
+    .vitals-grid{grid-template-columns:repeat(2,1fr);}
+    .vital:nth-child(2){border-right:none;}
+  }
+
+  /* ---------- section shell ---------- */
+  section{padding:88px 0;border-top:1px solid var(--line);}
+  .section-head{margin-bottom:48px;}
+  .section-tag{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;
+    color:var(--ink-faint);text-transform:uppercase;margin-bottom:12px;
+  }
+  h2{
+    font-family:var(--font-display);font-weight:600;
+    font-size:clamp(26px,4vw,36px);letter-spacing:-0.01em;
+  }
+  .section-desc{color:var(--ink-dim);max-width:600px;margin-top:14px;font-size:15.5px;}
+
+  /* ---------- case files (projects) ---------- */
+  .case{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    margin-bottom:24px;
+    overflow:hidden;
+    transition:border-color .2s;
+  }
+  .case:hover{border-color:var(--signal-dim);}
+  .case-top{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    padding:26px 28px 20px;
+    gap:20px;flex-wrap:wrap;
+  }
+  .case-id{
+    font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);
+    letter-spacing:0.08em;margin-bottom:10px;text-transform:uppercase;
+  }
+  .case-title{
+    font-family:var(--font-display);font-size:23px;font-weight:600;
+    margin-bottom:8px;letter-spacing:-0.01em;
+  }
+  .case-sub{color:var(--ink-dim);font-size:14.5px;max-width:520px;}
+  .status-chip{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:0.05em;
+    padding:6px 12px;border-radius:20px;white-space:nowrap;
+    display:flex;align-items:center;gap:6px;text-transform:uppercase;
+  }
+  .status-chip::before{content:'';width:6px;height:6px;border-radius:50%;}
+  .status-strong{background:rgba(53,224,161,0.08);color:var(--signal);border:1px solid var(--signal-dim);}
+  .status-strong::before{background:var(--signal);}
+  .status-exploratory{background:rgba(255,178,56,0.08);color:var(--alert);border:1px solid var(--alert-dim);}
+  .status-exploratory::before{background:var(--alert);}
+
+  .case-metrics{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--bg-panel-2);
+  }
+  .case-metrics .m{padding:16px 20px;border-right:1px solid var(--line);}
+  .case-metrics .m:last-child{border-right:none;}
+  .case-metrics .m .v{font-family:var(--font-mono);font-size:20px;font-weight:600;color:var(--signal);}
+  .case-metrics .m .k{font-family:var(--font-mono);font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.05em;margin-top:4px;}
+  @media (max-width:700px){.case-metrics{grid-template-columns:repeat(2,1fr);}}
+
+  .case-body{padding:24px 28px 28px;}
+  .case-body p{color:var(--ink-dim);font-size:14.5px;margin-bottom:16px;}
+  .case-body p b{color:var(--ink);font-weight:600;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .tag{
+    font-family:var(--font-mono);font-size:11px;color:var(--ink-dim);
+    border:1px solid var(--line);padding:5px 10px;border-radius:3px;
+  }
+  .case-links{margin-top:20px;display:flex;gap:16px;font-family:var(--font-mono);font-size:12.5px;}
+  .case-links a{color:var(--signal);text-decoration:none;display:flex;align-items:center;gap:6px;}
+  .case-links a:hover{text-decoration:underline;}
+
+  /* ---------- stack section ---------- */
+  .stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .stack-cell{background:var(--bg-panel);padding:22px 20px;}
+  .stack-cell h4{font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--signal);margin-bottom:12px;}
+  .stack-cell ul{list-style:none;}
+  .stack-cell li{font-size:13.5px;color:var(--ink-dim);padding:4px 0;}
+  @media (max-width:760px){.stack-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* ---------- about ---------- */
+  .about-text{font-size:15.5px;color:var(--ink-dim);max-width:680px;}
+  .about-text p{margin-bottom:16px;}
+  .about-text b{color:var(--ink);font-weight:600;}
+
+  /* ---------- experience timeline ---------- */
+  .timeline{position:relative;}
+  .tl-item{
+    position:relative;
+    padding:0 0 40px 32px;
+    border-left:1px solid var(--line);
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';position:absolute;left:-5px;top:4px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--signal);
+  }
+  .tl-when{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:6px;}
+  .tl-role{font-family:var(--font-display);font-size:19px;font-weight:600;margin-bottom:3px;}
+  .tl-org{font-size:14px;color:var(--signal);margin-bottom:6px;}
+  .tl-desc{font-size:14px;color:var(--ink-dim);}
+  .tl-item ul{list-style:none;}
+  .tl-item li{
+    font-size:14px;color:var(--ink-dim);padding:5px 0 5px 18px;position:relative;
+  }
+  .tl-item li::before{content:'-';position:absolute;left:0;color:var(--ink-faint);}
+  .tl-divider{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;
+    color:var(--ink-faint);text-transform:uppercase;
+    margin:8px 0 28px;padding-bottom:10px;border-bottom:1px solid var(--line);
+  }
+
+  /* ---------- education ---------- */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .edu-cell{background:var(--bg-panel);padding:26px 24px;}
+  .edu-when{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:10px;}
+  .edu-degree{font-family:var(--font-display);font-size:18px;font-weight:600;margin-bottom:4px;}
+  .edu-school{font-size:14px;color:var(--ink-dim);margin-bottom:10px;}
+  .edu-gpa{font-family:var(--font-mono);font-size:12.5px;color:var(--signal);}
+  @media (max-width:700px){.edu-grid{grid-template-columns:1fr;}}
+
+
+  footer{padding:60px 0 48px;border-top:1px solid var(--line);}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+  .foot-left{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-faint);}
+  .foot-links{display:flex;gap:22px;font-family:var(--font-mono);font-size:12.5px;}
+  .foot-links a{text-decoration:none;color:var(--ink-dim);}
+  .foot-links a:hover{color:var(--signal);}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    .wave-line{stroke-dashoffset:0;}
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>RAKSHA MOHAN / DATA SCIENCE</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Data Science · Privacy-Preserving AI · Healthcare Research</div>
+    <h1 class="name">From reactors to<br><span>research labs</span>.</h1>
+    <p class="lede">I'm <b>Raksha Mohan</b>, a research-focused data scientist with a background in chemical engineering. I build machine learning systems and encrypted inference frameworks for healthcare, microbiology, and industrial research, and I hold an MS in Data Science from UMass Dartmouth.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#work">View projects ↓</a>
+      <a class="btn btn-ghost" href="https://github.com/Raksha-Mohan" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+
+    <div class="monitor reveal" id="monitor">
+      <div class="monitor-head">
+        <span>SYSTEM.OVERVIEW: RESEARCH & INDUSTRY RECORD</span>
+        <span class="live">LIVE</span>
+      </div>
+      <div class="wave-box">
+        <svg viewBox="0 0 800 90" preserveAspectRatio="none">
+          <path class="wave-line" d="M0,45 L60,45 L80,45 L95,15 L110,75 L125,45 L160,45 L185,45 L200,25 L215,45 L235,45 L280,45 L300,44 L340,46 L360,45 L380,45 L400,45 L415,10 L430,80 L445,45 L480,45 L520,45 L540,45 L555,20 L570,70 L585,45 L620,45 L660,45 L685,45 L700,25 L715,45 L735,45 L780,45 L800,45"/>
+        </svg>
+      </div>
+      <div class="vitals-grid">
+        <div class="vital"><div class="num">3.95</div><div class="lbl">MS GPA · UMass Dartmouth</div></div>
+        <div class="vital"><div class="num">5+</div><div class="lbl">Years, research &amp; industry</div></div>
+        <div class="vital"><div class="num">7</div><div class="lbl">Applied ML projects</div></div>
+        <div class="vital"><div class="num">3</div><div class="lbl">Full-stack deployments</div></div>
+        <div class="vital"><div class="num">0</div><div class="lbl">Raw data leaving clients</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag">About</div>
+      <h2>An unusual route into data science.</h2>
+    </div>
+    <div class="about-text reveal">
+      <p>Started in <b>chemical engineering</b>, now build <b>privacy-preserving ML systems</b> for healthcare and biological research. MS in Data Science from UMass Dartmouth (3.95 GPA). Comfortable across the full pipeline: data engineering, model development, and deployment.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag">Experience</div>
+      <h2>Where I've worked.</h2>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-when">2025 - 2026</div>
+        <div class="tl-role">Research Assistant, Mayes Lab</div>
+        <div class="tl-org">University of Massachusetts Dartmouth</div>
+        <div class="tl-desc">ML on biological and environmental data to predict microbial activity and material degradation.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2025</div>
+        <div class="tl-role">Research Assistant, Privacy-Preserving AI</div>
+        <div class="tl-org">University of Massachusetts Dartmouth</div>
+        <div class="tl-desc">Encrypted ML workflows for sensitive biological data.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">2021 - 2024</div>
+        <div class="tl-role">Senior Analyst, Tech Support</div>
+        <div class="tl-org">Zoho Corporation</div>
+        <div class="tl-desc">SQL, Python, and BI dashboards for pharmaceutical client data.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag">Case Files 01-07</div>
+      <h2>Seven problems, seven kinds of hard.</h2>
+      <p class="section-desc">Each project below tackles a different obstacle that makes healthcare ML unlike ordinary ML: imaging noise, language, temporal irregularity, institutional imbalance, data that legally can't move, unlabeled patient populations, and systems that can't agree on a schema.</p>
+    </div>
+
+    <!-- CASE 1: Brain Tumor -->
+    <div class="case reveal">
+      <div class="case-top">
+        <div>
+          <div class="case-id">Case 01 · Computer Vision · MRI</div>
+          <div class="case-title">Brain Tumor Classification via Transfer Learning</div>
+          <div class="case-sub">A hybrid ResNet18 + custom feature-restoration network classifying 7,023 brain MRI scans into glioma, meningioma, pituitary, or no tumor.</div>
+        </div>
+        <div class="status-chip status-strong">Strong result</div>
+      </div>
+      <div class="case-metrics">
+        <div class="m"><div class="v">97.44%</div><div class="k">Test accuracy</div></div>
+        <div class="m"><div class="v">0.973</div><div class="k">Macro F1</div></div>
+        <div class="m"><div class="v">7,023</div><div class="k">MRI images</div></div>
+        <div class="m"><div class="v">1.00 / 0.995</div><div class="k">No-tumor precision/recall</div></div>
+      </div>
+      <div class="case-body">
+        <p>Built a two-stage architecture: a custom 4-layer <b>feature restoration network</b> with residual connections pre-processes each scan, feeding into a selectively fine-tuned <b>ResNet18</b> backbone (first 17 layers frozen, custom classification head). Trained with class-weighted loss, AdamW, adaptive LR scheduling, early stopping, and heavy augmentation (crops, flips, rotation, color jitter) to fight overfitting on a relatively small medical dataset.</p>
+        <p>The model never confused a tumor case with a healthy scan. The rare misclassifications were between visually similar tumor types (glioma ↔ meningioma), which is clinically explainable and matches how radiologists describe the diagnostic difficulty.</p>
+        <div class="tag-row">
+          <span class="tag">PyTorch</span><span class="tag">ResNet18 / Transfer Learning</span><span class="tag">Class-weighted loss</span><span class="tag">Data augmentation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 2: BioBERT ADR -->
+    <div class="case reveal">
+      <div class="case-top">
+        <div>
+          <div class="case-id">Case 02 · NLP · Pharmacovigilance</div>
+          <div class="case-title">BioBERT for Adverse Drug Reaction Detection</div>
+          <div class="case-sub">Fine-tuned a biomedical BERT model to flag adverse drug reactions in 23,516 sentences from the ADE Corpus v2, built on PubMed case reports.</div>
+        </div>
+        <div class="status-chip status-strong">Strong result</div>
+      </div>
+      <div class="case-metrics">
+        <div class="m"><div class="v">95.80%</div><div class="k">Test accuracy</div></div>
+        <div class="m"><div class="v">94.90%</div><div class="k">Macro F1</div></div>
+        <div class="m"><div class="v">+24.3 pts</div><div class="k">Over majority baseline</div></div>
+        <div class="m"><div class="v">2.43:1</div><div class="k">Class imbalance handled</div></div>
+      </div>
+      <div class="case-body">
+        <p>Fully fine-tuned <b>BioBERT-base-cased-v1.1</b> (110M params, pre-trained on PubMed abstracts + PMC full text) for binary ADR classification. Addressed the 2.43:1 class imbalance with a custom weighted cross-entropy loss (0.71 / 1.71), plus learning-rate warmup and weight decay for training stability.</p>
+        <p>Recall on the minority ADR class hit <b>94.39%</b>, the metric that matters most in pharmacovigilance, since a missed adverse-reaction mention is far costlier than a false alarm.</p>
+        <div class="tag-row">
+          <span class="tag">BioBERT / Transformers</span><span class="tag">HuggingFace</span><span class="tag">Weighted cross-entropy</span><span class="tag">NLP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 3: Sepsis LSTM -->
+    <div class="case reveal">
+      <div class="case-top">
+        <div>
+          <div class="case-id">Case 03 · Time Series · ICU Monitoring</div>
+          <div class="case-title">Early Sepsis Prediction with Time-Delta LSTMs</div>
+          <div class="case-sub">An LSTM with novel time-delta embeddings predicting sepsis onset 6 hours ahead, across 40,336 ICU patients from the PhysioNet 2019 Challenge.</div>
+        </div>
+        <div class="status-chip status-strong">Strong result</div>
+      </div>
+      <div class="case-metrics">
+        <div class="m"><div class="v">86.74%</div><div class="k">Test accuracy</div></div>
+        <div class="m"><div class="v">0.66</div><div class="k">Macro F1</div></div>
+        <div class="m"><div class="v">58.9%</div><div class="k">Sepsis sensitivity</div></div>
+        <div class="m"><div class="v">7.3%</div><div class="k">True sepsis prevalence</div></div>
+      </div>
+      <div class="case-body">
+        <p>Processed 48-hour sequences of 34 vital signs and labs per patient from three hospital systems (Emory, UPMC, Beth Israel Deaconess). The key innovation was encoding <b>time-delta embeddings</b>, explicitly modeling the irregular gaps between clinical measurements, so the network can distinguish a stable patient checked hourly from a deteriorating one checked every 15 minutes.</p>
+        <p>Combined with forward-fill imputation, z-score normalization, and weighted cross-entropy loss for the severe 7.3% class imbalance. At deployment thresholds, the model would flag roughly 6 of 10 sepsis cases early enough for clinical intervention.</p>
+        <div class="tag-row">
+          <span class="tag">PyTorch / LSTM</span><span class="tag">Time-delta embeddings</span><span class="tag">AdamW</span><span class="tag">Clinical time series</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 4: Domain Adaptation -->
+    <div class="case reveal">
+      <div class="case-top">
+        <div>
+          <div class="case-id">Case 04 · Domain Adaptation · Multi-Hospital</div>
+          <div class="case-title">Domain-Adaptive Classification Across 39,876 Hospitals</div>
+          <div class="case-sub">Domain-Specific Batch Normalization + CORAL loss, stress-tested on the most extreme domain-shift scenario in the portfolio: 55,500 records spread across 39,876 institutions.</div>
+        </div>
+        <div class="status-chip status-exploratory">Research finding</div>
+      </div>
+      <div class="case-metrics">
+        <div class="m"><div class="v">39.77%</div><div class="k">Validation accuracy</div></div>
+        <div class="m"><div class="v">36.36%</div><div class="k">Held-out hospital accuracy</div></div>
+        <div class="m"><div class="v">39,876</div><div class="k">Hospital domains</div></div>
+        <div class="m"><div class="v">139</div><div class="k">Engineered features</div></div>
+      </div>
+      <div class="case-body">
+        <p>Implemented <b>Domain-Specific Batch Normalization (DSBN)</b> and <b>CORAL loss</b> to align feature distributions across thousands of hospital "domains," then evaluated with a domain-aware split that held out an entire unseen institution for testing. That's the realistic bar for whether a model would actually generalize on deployment day.</p>
+        <p>The model still beat random-chance baseline (33.3%) on the fully unseen hospital, but the honest finding was that most hospitals had only 1-2 records each, too sparse for per-domain normalization to work as intended. That negative result directly motivated exploring hierarchical/clustering-based domain grouping and meta-learning as next steps, exactly the kind of rigor that matters more than a polished accuracy number.</p>
+        <div class="tag-row">
+          <span class="tag">Domain adaptation</span><span class="tag">DSBN</span><span class="tag">CORAL loss</span><span class="tag">Multilayer perceptron</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 5: Federated Learning -->
+    <div class="case reveal">
+      <div class="case-top">
+        <div>
+          <div class="case-id">Case 05 · Federated Learning · Full-Stack</div>
+          <div class="case-title">Privacy-Preserving Patient Visit Predictor</div>
+          <div class="case-sub">An end-to-end system (federated training, FastAPI backend, Streamlit frontend) that predicts recommended monthly visit frequency for chronic-disease patients without centralizing raw patient data.</div>
+        </div>
+        <div class="status-chip status-strong">Deployed system</div>
+      </div>
+      <div class="case-metrics">
+        <div class="m"><div class="v">3</div><div class="k">Services (train / API / UI)</div></div>
+        <div class="m"><div class="v">PyTorch</div><div class="k">Federated NN</div></div>
+        <div class="m"><div class="v">FastAPI</div><div class="k">Prediction backend</div></div>
+        <div class="m"><div class="v">Streamlit</div><div class="k">Clinician-facing UI</div></div>
+      </div>
+      <div class="case-body">
+        <p>Rather than pooling sensitive chronic-kidney-disease patient records into one dataset, this system simulates <b>federated learning</b>: data stays distributed across clients, local model updates are trained independently, and only the updates, never the raw data, are aggregated into a shared neural network.</p>
+        <p>Shipped as a working three-piece stack: <b>FLmodel.py</b> handles federated training and saves the aggregated model, a <b>FastAPI</b> backend serves predictions at <code>localhost:8001</code>, and a <b>Streamlit</b> frontend lets a clinician enter patient data and get a recommended visit frequency in real time.</p>
+        <div class="tag-row">
+          <span class="tag">Federated Learning</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span><span class="tag">scikit-learn</span>
+        </div>
+        <div class="case-links">
+          <a href="https://github.com/Raksha-Mohan/Federated_learning" target="_blank" rel="noopener">View repository ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 6: Explainable AI / SPARCS -->
+    <div class="case reveal">
+      <div class="case-top">
+        <div>
+          <div class="case-id">Case 06 · Unsupervised Learning · Explainable AI</div>
+          <div class="case-title">Explainable Patient Segmentation from Hospital Discharge Data</div>
+          <div class="case-sub">K-means vs. DBSCAN clustering on NY State SPARCS hospital discharge records, paired with explainability analysis to make each cluster interpretable for care planning.</div>
+        </div>
+        <div class="status-chip status-strong">Strong result</div>
+      </div>
+      <div class="case-metrics">
+        <div class="m"><div class="v">5</div><div class="k">Patient clusters found</div></div>
+        <div class="m"><div class="v">0.28</div><div class="k">K-means silhouette score</div></div>
+        <div class="m"><div class="v">18.4%</div><div class="k">Patients driving 53% of cost</div></div>
+        <div class="m"><div class="v">65%</div><div class="k">Variance from 3 features</div></div>
+      </div>
+      <div class="case-body">
+        <p>Segmented 10,000 de-identified inpatient discharge records from the <b>NY SPARCS</b> database using unsupervised learning, comparing <b>K-means</b> against <b>DBSCAN</b> across an 80/20 and 50/50 split with 5-fold cross-validation. K-means won decisively on both cohesion (silhouette 0.28 vs 0.19) and separation (Davies-Bouldin 1.45 vs 2.31).</p>
+        <p>The differentiator is the <b>explainability layer</b> on top: cluster-center analysis, feature-importance ranking, and radar-chart profiling turned five abstract clusters into a concrete finding hospital administrators can act on: a small "Critical/Extended" cluster (12.3-day average stay, $67K average cost) representing under a fifth of patients but over half of total cost, pointing directly at where care-coordination investment would pay off.</p>
+        <div class="tag-row">
+          <span class="tag">R</span><span class="tag">K-means / DBSCAN</span><span class="tag">Explainable AI</span><span class="tag">Healthcare resource planning</span>
+        </div>
+        <div class="case-links">
+          <a href="https://github.com/Raksha-Mohan/Explainable_AI" target="_blank" rel="noopener">View repository ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 7: Federated Database System -->
+    <div class="case reveal">
+      <div class="case-top">
+        <div>
+          <div class="case-id">Case 07 · Systems · Cross-Database Federation</div>
+          <div class="case-title">Federated Database System: Hospitals & Insurers</div>
+          <div class="case-sub">A full-stack app federating a relational hospital database with a graph-based insurance database behind one unified API, so patient, policy, and claim data can be queried together without merging the underlying systems.</div>
+        </div>
+        <div class="status-chip status-strong">Deployed system</div>
+      </div>
+      <div class="case-metrics">
+        <div class="m"><div class="v">SQL Server</div><div class="k">Hospital data (relational)</div></div>
+        <div class="m"><div class="v">Neo4j</div><div class="k">Insurance data (graph)</div></div>
+        <div class="m"><div class="v">FastAPI</div><div class="k">Federated query layer</div></div>
+        <div class="m"><div class="v">React</div><div class="k">Role-based frontend</div></div>
+      </div>
+      <div class="case-body">
+        <p>Healthcare providers and insurers rarely share one schema. Hospitals think in relational tables; insurers often model coverage as a graph of policies and claims. This project bridges the two directly: patient and medical-record data lives in <b>Microsoft SQL Server</b>, insurance policies and claims live in <b>Neo4j</b> as linked nodes, and a <b>FastAPI</b> middleware layer exposes federated endpoints (e.g. <code>/federated/patients/{id}</code>) that merge both without forcing either side to change its data model.</p>
+        <p>Shipped with a role-based <b>React</b> frontend for hospital and insurance portals, Pydantic-validated request/response schemas, and database initialization scripts with sample data. It's a working demonstration of schema mapping and cross-database query federation end to end.</p>
+        <div class="tag-row">
+          <span class="tag">FastAPI</span><span class="tag">SQL Server</span><span class="tag">Neo4j</span><span class="tag">React</span><span class="tag">Database federation</span>
+        </div>
+        <div class="case-links">
+          <a href="https://github.com/Raksha-Mohan/Federated_Database_System" target="_blank" rel="noopener">View repository ↗</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag">Toolkit</div>
+      <h2>What's under the hood.</h2>
+    </div>
+    <div class="stack-grid reveal">
+      <div class="stack-cell">
+        <h4>Modeling</h4>
+        <ul>
+          <li>PyTorch</li>
+          <li>Transformers / BioBERT</li>
+          <li>ResNet / CNNs</li>
+          <li>LSTM / sequence models</li>
+        </ul>
+      </div>
+      <div class="stack-cell">
+        <h4>Techniques</h4>
+        <ul>
+          <li>Transfer learning</li>
+          <li>Domain adaptation (DSBN, CORAL)</li>
+          <li>Federated learning</li>
+          <li>Class-imbalance handling</li>
+        </ul>
+      </div>
+      <div class="stack-cell">
+        <h4>Data &amp; Pipelines</h4>
+        <ul>
+          <li>pandas / NumPy</li>
+          <li>scikit-learn</li>
+          <li>SQL</li>
+          <li>Feature engineering</li>
+        </ul>
+      </div>
+      <div class="stack-cell">
+        <h4>Shipping</h4>
+        <ul>
+          <li>FastAPI</li>
+          <li>Streamlit</li>
+          <li>Git / GitHub</li>
+          <li>Model evaluation &amp; reporting</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag">Education</div>
+      <h2>Petrochemicals to data science.</h2>
+    </div>
+    <div class="edu-grid reveal">
+      <div class="edu-cell">
+        <div class="edu-when">2024 - 2026</div>
+        <div class="edu-degree">MS, Data Science</div>
+        <div class="edu-school">University of Massachusetts Dartmouth, MA, USA</div>
+        <div class="edu-gpa">Graduated · GPA: 3.95 / 4.0</div>
+      </div>
+      <div class="edu-cell">
+        <div class="edu-when">2017 - May 2021</div>
+        <div class="edu-degree">BEng, Petrochemical Engineering</div>
+        <div class="edu-school">Anna University, Chennai, India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-tag">Get in touch</div>
+      <h2>Open to data science and applied ML roles.</h2>
+      <p class="section-desc">Interested in a deeper walkthrough of any project (architecture decisions, failure analysis, or the code itself)? I'm happy to share notebooks and reports.</p>
+    </div>
+    <div class="cta-row reveal">
+      <a class="btn btn-primary" href="https://github.com/Raksha-Mohan" target="_blank" rel="noopener">GitHub Profile ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/Raksha-Mohan/health_pharma_projects" target="_blank" rel="noopener">Research Repository ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/Raksha-Mohan/Federated_learning" target="_blank" rel="noopener">Federated Learning Repository ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/Raksha-Mohan/Explainable_AI" target="_blank" rel="noopener">Explainable AI Repository ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/Raksha-Mohan/Federated_Database_System" target="_blank" rel="noopener">Federated Database Repository ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-left">© 2026 Raksha Mohan</div>
+    <div class="foot-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Projects</a>
+      <a href="https://github.com/Raksha-Mohan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
